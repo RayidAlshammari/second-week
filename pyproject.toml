@@ -1,0 +1,99 @@
+[build-system]
+requires = ["setuptools>=68.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bootcamp-coffee-sales"
+version = "1.0.0"
+description = "SDAIA Week 2: Production ETL Pipeline + Advanced EDA for Coffee Sales"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "SDAIA Bootcamp Student"},
+]
+keywords = ["etl", "data-engineering", "eda", "analytics", "coffee-sales"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Data Scientists",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "pandas>=2.0.0",
+    "pyarrow>=12.0.0",
+    "plotly>=5.14.0",
+    "kaleido>=0.2.1",
+    "kagglehub>=0.2.0",
+    "scipy>=1.11.0",
+    "numpy>=1.24.0",
+    "jupyter>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0.0",
+]
+
+[project.scripts]
+coffee-etl = "bootcamp_data.cli:run_etl_cli"
+coffee-eda = "bootcamp_data.cli:run_eda_cli"
+
+[project.urls]
+Homepage = "https://github.com/sdaia-bootcamp/week2-coffee-sales"
+Documentation = "https://github.com/sdaia-bootcamp/week2-coffee-sales/blob/main/README.md"
+Repository = "https://github.com/sdaia-bootcamp/week2-coffee-sales"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["bootcamp_data*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py39", "py310", "py311"]
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+select = ["E", "F", "I", "N", "W", "B", "C4", "UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --strict-markers"
