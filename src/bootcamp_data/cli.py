@@ -94,7 +94,15 @@ def run_etl_cli() -> None:
     print("║" + " "*10 + "SDAIA Week 2 - Coffee Sales ETL Pipeline" + " "*17 + "║")
     print("╚" + "="*68 + "╝\n")
 
-    cfg = ETLConfig.default()
+    # Use current working directory for uvx compatibility
+    root = Path.cwd()
+    cfg = ETLConfig(
+        root=root,
+        raw_sales=root / "data" / "raw" / "coffee_sales.csv",
+        out_sales_clean=root / "data" / "processed" / "sales_clean.parquet",
+        out_analytics=root / "data" / "processed" / "analytics_table.parquet",
+        run_meta=root / "data" / "processed" / "_run_meta.json",
+    )
 
     # Download data if not present
     if not cfg.raw_sales.exists():
@@ -132,8 +140,16 @@ def run_eda_cli() -> None:
     print("║" + " "*15 + "Coffee Sales - EDA Notebook" + " "*26 + "║")
     print("╚" + "="*68 + "╝\n")
 
-    cfg = ETLConfig.default()
-    notebook_path = cfg.root / "notebooks" / "eda.ipynb"
+    # Use current working directory for uvx compatibility
+    root = Path.cwd()
+    cfg = ETLConfig(
+        root=root,
+        raw_sales=root / "data" / "raw" / "coffee_sales.csv",
+        out_sales_clean=root / "data" / "processed" / "sales_clean.parquet",
+        out_analytics=root / "data" / "processed" / "analytics_table.parquet",
+        run_meta=root / "data" / "processed" / "_run_meta.json",
+    )
+    notebook_path = root / "notebooks" / "eda.ipynb"
 
     # Check if processed data exists
     if not cfg.out_analytics.exists():
